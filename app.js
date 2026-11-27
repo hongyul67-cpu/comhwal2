@@ -591,7 +591,7 @@ function finishQuizLike() {
       ${submitButtonHtml()}
       <div class="row" style="justify-content:center;margin-top:20px">
         ${state.unit ? '<button class="btn sec" onclick="openUnit(state.unit)">단원으로</button>'
-                     : '<button class="btn sec" onclick="goHome()">홈으로</button>'}
+                     : '<button class="btn sec" onclick="goHome()">🏠 처음으로</button>'}
         <button class="btn" onclick="retryMode()">다시 도전</button>
       </div>
     </div>`;
@@ -835,7 +835,7 @@ function showExamResult() {
       submitExamButtonHtml() +
       '<div class="row" style="justify-content:center;margin-top:18px;flex-wrap:wrap">' +
         '<button class="btn sec" onclick="showExamReview()">📖 풀이 보기 (' + (r.totalQ - r.totalCorrect) + '개 오답)</button>' +
-        '<button class="btn sec" onclick="goHome()">홈으로</button>' +
+        '<button class="btn sec" onclick="goHome()">🏠 처음으로</button>' +
         '<button class="btn" onclick="startExam(state.examMode)">다시 도전</button>' +
       '</div>' +
     '</div>';
@@ -867,7 +867,7 @@ function showExamReview() {
         '<button class="btn sec" onclick="showExamResult()">← 결과로</button></div>' +
       items +
       '<div class="row" style="justify-content:center;margin-top:14px">' +
-        '<button class="btn sec" onclick="goHome()">홈으로</button>' +
+        '<button class="btn sec" onclick="goHome()">🏠 처음으로</button>' +
         '<button class="btn" onclick="startExam(state.examMode)">다시 도전</button></div>' +
     '</div>';
   window.scrollTo(0, 0);
