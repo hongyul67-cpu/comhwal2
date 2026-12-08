@@ -584,7 +584,7 @@ function finishQuizLike() {
         <div class="rstat"><div class="v" style="color:var(--ok)">${state.correct}</div><div class="l">정답</div></div>
         <div class="rstat"><div class="v" style="color:var(--no)">${state.wrong}</div><div class="l">오답</div></div>
         <div class="rstat"><div class="v">${pct}%</div><div class="l">정답률</div></div>
-        <div class="rstat"><div class="v" style="color:var(--gold)">+${xp}</div><div class="l">XP</div></div>
+        <div class="rstat"><div class="v" style="color:var(--goldtx)">+${xp}</div><div class="l">XP</div></div>
       </div>
       ${rpBannerHtml(rp)}
       ${rankRegisterHtml()}
@@ -639,7 +639,7 @@ function showSimpleDone(emoji, title, sub, xp, rp) {
       <div class="big">${emoji}</div>
       <div class="score" style="font-size:26px">${title}</div>
       <div class="sub">${sub}</div>
-      <div class="sub" style="color:var(--gold);margin-top:10px;font-weight:700">+${xp} XP</div>
+      <div class="sub" style="color:var(--goldtx);margin-top:10px;font-weight:700">+${xp} XP</div>
       ${rpBannerHtml(rp)}
       ${rankRegisterHtml()}
       <div class="row" style="justify-content:center;margin-top:20px">
