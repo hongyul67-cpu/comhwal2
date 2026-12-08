@@ -31,9 +31,9 @@ st.textContent =
   '#bp-in.compact .bp-fig .cwfig svg.fig-svg{max-height:22vh}' +
   '#bp .bp-fig table.cw{border-collapse:collapse;width:100%;' +
   '  font-size:clamp(12px,1.05vw,19px);font-family:"Malgun Gothic",sans-serif}' +
-  '#bp .bp-fig table.cw th,#bp .bp-fig table.cw td{border:1px solid #2f3b4f;padding:4px 8px;text-align:left}' +
-  '#bp .bp-fig table.cw th{background:#1f2836;font-weight:800;color:#cfe4ff}' +
-  '#bp .bp-fig .cwcap{font-size:clamp(11px,1vw,16px);color:#9fb3cc;text-align:center;line-height:1.4}';
+  '#bp .bp-fig table.cw th,#bp .bp-fig table.cw td{border:1px solid #cbd5e1;padding:4px 8px;text-align:left}' +
+  '#bp .bp-fig table.cw th{background:#f3f6fc;font-weight:800;color:#1c2430}' +
+  '#bp .bp-fig .cwcap{font-size:clamp(11px,1vw,16px);color:#4b5263;font-weight:700;text-align:center;line-height:1.4}';
 document.head.appendChild(st);
 
 /* ── 도구가 이미 가진 도해를 그대로 불러 쓴다 ── */
