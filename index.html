@@ -858,11 +858,11 @@ span.gi-veil{display:inline-block}
       sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
           '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
       menu: menu,
-      fig: function(s){ return veilFig((s.fig && LF[s.fig]) ? LF[s.fig](s) : '', s); }
+      fig: function(s){ return (s.fig && LF[s.fig]) ? LF[s.fig](s) : ''; }
     });
   };
 })();
 </script>
 
-<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script><script src="slide-links.js" data-deck="theory"></script></body>
 </html>

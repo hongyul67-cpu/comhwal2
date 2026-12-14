@@ -906,3 +906,11 @@ function rankRegisterHtml() { return CH2Rank.registerBtnHtml(); }
 /* ---------- init ---------- */
 updateHeader();
 renderHome();
+
+/* 교사 장의 관련 자료에서 현재 주제의 그림과 개념 카드를 연다. */
+const linkedUnit=new URLSearchParams(location.search).get('unit');
+if(linkedUnit){
+  const [subject,id]=linkedUnit.split('.');
+  const unit=Object.prototype.hasOwnProperty.call(DATA,subject) && DATA[subject].units.find(item=>item.id===id);
+  if(unit){state.subject=subject;openUnit(unit);}
+}
