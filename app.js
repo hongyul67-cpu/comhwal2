@@ -786,13 +786,16 @@ function gradeExam() {
     per[q.subj].total++;
     if (q.sel === q.ans) per[q.subj].correct++;
   });
+  // 총정리는 과목별 문항 수가 다르므로 반올림한 표시 점수로 합격을 판정하지 않는다.
   var scores = SUBJECT_ORDER.filter(function (k) { return per[k]; }).map(function (k) {
     var p = per[k];
-    return { name: p.name, correct: p.correct, total: p.total, score: Math.round(p.correct / p.total * 100) };
+    return { name: p.name, correct: p.correct, total: p.total, score: +((100*p.correct/p.total).toFixed(2)) };
   });
-  var avg = Math.round(scores.reduce(function (a, x) { return a + x.score; }, 0) / scores.length);
-  var hasFail = scores.some(function (x) { return x.score < FAIL_UNDER; });
-  var pass = !hasFail && avg >= PASS_AVG;
+  var denominator = scores.reduce(function (n,x) { return n*x.total; },1);
+  var numerator = scores.reduce(function (n,x) { return n+100*x.correct*(denominator/x.total); },0);
+  var avg = +((numerator/(denominator*scores.length)).toFixed(2));
+  var hasFail = scores.some(function (x) { return 100*x.correct < FAIL_UNDER*x.total; });
+  var pass = !hasFail && numerator >= PASS_AVG*denominator*scores.length;
   var totalCorrect = state.queue.filter(function (q) { return q.sel === q.ans; }).length;
   return { scores: scores, avg: avg, pass: pass, hasFail: hasFail, totalCorrect: totalCorrect, totalQ: state.queue.length };
 }
@@ -813,7 +816,7 @@ function showExamResult() {
   hide('game'); hide('home'); show('result');
   var emoji = r.pass ? '🎉' : '💪';
   var ss = r.scores.map(function (x) {
-    var fail = x.score < FAIL_UNDER;
+    var fail = 100*x.correct < FAIL_UNDER*x.total;
     return '<div class="ss"><div class="nm">' + x.name + '</div>' +
       '<div class="sc' + (fail ? ' fail' : '') + '">' + x.score + '<span style="font-size:13px">점</span></div>' +
       '<div class="ct">' + x.correct + ' / ' + x.total + ' 정답</div>' +

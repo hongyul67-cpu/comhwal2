@@ -338,18 +338,10 @@
   .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
   .choice.correct{box-shadow:0 3px 0 #58cc6a}
   .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
-/* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션 글자에 그 장의 빈칸 답이 있으면 빈칸을 다 열 때까지 흐리게 가린다.
-   빈칸(.bp-bl)이 하나라도 닫혀 있으면 흐림 — 열리는 대로 CSS 가 알아서 걷는다. 크게 보기 창(#bp-zin)도 같다. */
-.gi-vw{position:relative}
-.gi-veil{transition:filter .35s,opacity .35s}
-span.gi-veil{display:inline-block}
-#bp-in:has(.bp-bl:not(.on)) .gi-veil,#bp-zin:has(.bp-bl:not(.on)) .gi-veil{filter:blur(9px) grayscale(.3);opacity:.75}
-.gi-vw::after{content:"🔒 빈칸을 다 열면 그림이 보여요";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:12px;padding:.35em .9em;font-size:clamp(12px,1.1vw,20px);font-weight:700;white-space:nowrap;pointer-events:none;display:none}
-#bp-in:has(.bp-bl:not(.on)) .gi-vw::after,#bp-zin:has(.bp-bl:not(.on)) .gi-vw::after{display:block}
-/* 발문·퀴즈 글이 빈칸 답을 말하면 퀴즈 통째로(문제·보기·해설) 흐림 — 보기 하나만 흐리면 그게 정답 힌트가 된다(12-09) */
-.gi-qlock{display:none;font-size:.78em;font-weight:700;background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:10px;padding:.05em .6em;margin-right:.45em;vertical-align:middle}
-#bp-in:has(.bp-bl:not(.on)) .gi-qlock,#bp-zin:has(.bp-bl:not(.on)) .gi-qlock{display:inline-block}
-.ps-root .gi-qlock{display:none!important}
+/* 설명이 긴 카드도 320px에서 두 면의 내용만큼 늘어난다. */
+.flipinner{display:grid}
+.flipinner>.face{grid-area:1 / 1;position:relative;min-width:0;overflow-wrap:anywhere}
+@media(max-width:460px){.flipinner>.face{padding:18px 15px}.face .def{font-size:16px}.face .term{font-size:21px}}
 </style>
 </head>
 <body>
@@ -455,7 +447,7 @@ span.gi-veil{display:inline-block}
         <tr><td class="sm-k">Alt+Tab</td><td>실행 중인 창 전환</td><td class="sm-k">⊞+I</td><td>[설정] 열기</td></tr>
         <tr><td class="sm-k">Alt+Enter</td><td>속성 창 표시</td><td class="sm-k">⊞+M</td><td>모든 창 최소화</td></tr>
         <tr><td class="sm-k">Ctrl+Esc</td><td>시작 화면 열기(=⊞)</td><td class="sm-k">⊞+T</td><td>작업 표시줄 앱 순환</td></tr>
-        <tr><td class="sm-k">Ctrl+Shift+Esc</td><td>작업 관리자</td><td class="sm-k">Shift+Delete</td><td>휴지통 안 거치고 완전 삭제</td></tr>
+        <tr><td class="sm-k">Ctrl+Shift+Esc</td><td>작업 관리자</td><td class="sm-k">Shift+Delete</td><td>휴지통을 거치지 않고 삭제</td></tr>
       </table></div>
       <div class="sm-note">⚠️ <b>Ctrl+Esc = 시작화면</b> (실행창 아님!) · <b>⊞+R = 실행</b> · <b>⊞+L = 잠금</b></div>
     </div>
@@ -514,7 +506,7 @@ span.gi-veil{display:inline-block}
         <tr><td class="sm-k">BCD</td><td>6비트 · 64가지 · 영문 소문자 표현 <b>불가</b></td></tr>
         <tr><td class="sm-k">ASCII</td><td>7비트 · 128가지 · <b>PC·데이터 통신</b> 표준</td></tr>
         <tr><td class="sm-k">EBCDIC</td><td>8비트 · 256가지 · <b>대형 컴퓨터</b></td></tr>
-        <tr><td class="sm-k">유니코드</td><td><b>2바이트(16비트)</b> · 전 세계 문자 · 65,536자</td></tr>
+        <tr><td class="sm-k">유니코드</td><td>국제 문자 표준 · UTF-16은 코드 포인트당 16비트 단위 한 개 또는 두 개</td></tr>
         <tr><td class="sm-k">해밍 코드</td><td>오류 <b>검출+교정</b> (패리티 비트는 검출만)</td></tr>
       </table></div>
       <div class="sm-note">⚠️ 트루컬러 = <b>24비트</b> (R·G·B 각 8비트)</div>
@@ -550,7 +542,7 @@ span.gi-veil{display:inline-block}
       <div class="sm-tblwrap"><table>
         <tr><td class="sm-k">GIF</td><td>256색·애니메이션·투명 (무손실)</td></tr>
         <tr><td class="sm-k">JPG</td><td><b>손실</b> 압축 · 사진에 적합 · 트루컬러</td></tr>
-        <tr><td class="sm-k">PNG</td><td>무손실·투명 O · <b>애니메이션 X</b></td></tr>
+        <tr><td class="sm-k">PNG</td><td>무손실·투명 지원 · <b>APNG는 여러 프레임 지원</b></td></tr>
         <tr><td class="sm-k">WAVE / MIDI</td><td>실제 소리(용량 큼) / <b>연주 정보만</b>(사람 음성 표현 X)</td></tr>
         <tr><td class="sm-k">MPEG</td><td>1(CD) · 2(DVD·방송) · 4(모바일·스트리밍) · 7(내용 <b>검색</b>)</td></tr>
         <tr><td class="sm-k">렌더링</td><td>3D에 색·명암·질감 → 사실감</td></tr>
@@ -568,7 +560,7 @@ span.gi-veil{display:inline-block}
       <li><b>스풀(SPOOL)</b>: 인쇄 중 다른 작업 가능하지만 <span class="sm-x">전체 인쇄 속도는 느려짐</span></li>
       <li><b>레지스트리</b>=환경설정 DB(regedit) · 잘못 수정 시 <span class="sm-x">데이터 손실</span>도 가능</li>
       <li>공개키(RSA)=비대칭·키 관리 쉬움·<span class="sm-x">속도 느림</span> / 비밀키=대칭·빠름·키 관리 어려움</li>
-      <li>방화벽=<span class="sm-o">외부 침입</span> 차단 (내부 해킹은 <span class="sm-x">못 막음</span>)</li>
+      <li>방화벽=<span class="sm-o">외부 침입</span> 차단 (권한 오용은 <span class="sm-x">완전 차단 불가</span>)</li>
     </ul></div>
   </section>
 
@@ -630,7 +622,7 @@ span.gi-veil{display:inline-block}
     <h2><span class="sm-em">🔧</span> 함수 빠른 정리</h2>
     <div class="sm-card"><h3>통계 · 수학</h3>
       <div class="sm-tblwrap"><table>
-        <tr><td class="sm-k">RANK.EQ(값,범위,순서)</td><td>순위 · 0/생략=내림차순 · 범위 <b>절대참조</b></td></tr>
+        <tr><td class="sm-k">RANK.EQ(값,범위,순서)</td><td>순위 · 0 또는 생략은 내림차순, 0 이외의 수는 오름차순 · 복사할 때 비교 범위 고정</td></tr>
         <tr><td class="sm-k">LARGE/SMALL(범위,k)</td><td>k번째 큰/작은 값</td></tr>
         <tr><td class="sm-k">COUNT / COUNTA</td><td>숫자 셀 수 / 비어있지 않은 셀 수</td></tr>
         <tr><td class="sm-k">COUNTBLANK</td><td>빈 셀 수</td></tr>
@@ -675,7 +667,7 @@ span.gi-veil{display:inline-block}
     <div class="sm-trap"><h3>⚠️ 자주 나오는 함정</h3><ul>
       <li><b>정렬</b>: 최대 <b>64개</b> 기준 · 셀 값·셀 색·글꼴 색·아이콘 · <span class="sm-x">빈 셀은 항상 맨 뒤</span> · 숨겨진 행/열 제외</li>
       <li><b>고급 필터</b>: 같은 행=<b>AND(그리고)</b> · 다른 행=<b>OR(또는)</b></li>
-      <li><b>자동 필터</b>: 여러 필드는 AND · <span class="sm-x">결과를 다른 곳 추출·OR 연결 불가</span>(고급 필터의 기능)</li>
+      <li><b>자동 필터</b>: 다른 열 사이에는 AND · 같은 열에서 여러 값을 선택하면 OR · 별도 위치 추출은 고급 필터</li>
       <li><b>부분합</b>: 반드시 <span class="sm-o">그룹 기준 필드 정렬 먼저</span> · 중첩 시 <b>'새로운 값으로 대치' 해제</b> · 중앙값·최빈값 함수 <span class="sm-x">없음</span></li>
       <li><b>피벗 테이블</b>: 원본 바뀌면 <b>[새로고침]</b> 해야 반영 · 새 시트에도 생성 가능</li>
       <li><b>목표값 찾기</b>: 값을 바꿀 셀은 <span class="sm-o">반드시 1개</span> / <b>시나리오</b>: 변경 셀 최대 <b>32개</b>, 요약은 자동 갱신 안 됨</li>
@@ -819,28 +811,6 @@ span.gi-veil{display:inline-block}
       alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
     }
     var ALL = window.LESSON, LF = window.LESSFIG || {}, units = [];
-  /* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션·발문·퀴즈 글자에 그 장 빈칸({{답}})이 있으면 빈칸을 다 열 때까지 흐림 */
-  const norm = x => String(x).replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/[\s·,()\[\]~\-–—→\/:.「」]+/g,'');
-  const leak = (txt, pts) => {
-    const T = norm(txt), re = /\{\{([^}]+)\}\}/g, all = (pts||[]).join(' '); let m;
-    while((m = re.exec(all))){ const A = norm(m[1]); if(A && T.indexOf(A) >= 0) return true; }
-    return false;
-  };
-  const QLOCK = w => '<span class="gi-qlock">🔒 빈칸을 다 열면 '+w+'가 보여요</span>';
-  const VW = x => '<span class="gi-veil">'+x+'</span>';
-  window.LESSON.forEach(s => {
-    if(s._qv) return; s._qv = 1;
-    const lk = t => t != null && t !== '' && leak(t, s.pts);
-    if(s.cap && leak(s.cap, s.pts)) s.cap = VW(s.cap);
-    if(s.svg && leak(s.svg, s.pts)) s.svg = '<div class="gi-vw"><div class="gi-veil">'+s.svg+'</div></div>';
-    if(lk(s.ask)) s.ask = QLOCK('발문') + VW(s.ask);
-    if(s.ansq && (lk(s.ansq) || (s.anso||[]).some(lk) || lk(s.anse))){
-      s.ansq = QLOCK('퀴즈') + VW(s.ansq);
-      s.anso = (s.anso||[]).map(VW);
-      if(s.anse) s.anse = VW(s.anse);
-    } else if(!s.ansq && lk(s.anse)) s.anse = VW(s.anse);
-  });
-  const veilFig = (h, s) => (h && leak(h, s.pts)) ? '<div class="gi-vw"><div class="gi-veil">'+h+'</div></div>' : h;
     ALL.forEach(function(s){ if(units.indexOf(s.u)<0) units.push(s.u); });
     var menu = units.map(function(u){
       var list = ALL.filter(function(s){ return s.u===u; });
@@ -855,8 +825,8 @@ span.gi-veil{display:inline-block}
                 run:{ kind:'blank' } });
     BoardPro.open({
       title:'📽️ 컴활 2급 필기 · 수업 슬라이드',
-      sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
-          '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
+      sub:'첫 시간에는 그림을 보고 한 가지를 고른 뒤 교사가 설명하고 <b>같이 복습하자</b>를 엽니다.<br>'+
+          '둘째 시간에는 교사가 한 번 보여 주고 학생이 PC에서 직접 선택합니다. 짝이 근거를 확인한 뒤 역할을 바꿉니다. 형성평가는 단원 끝에서 엽니다.',
       menu: menu,
       fig: function(s){ return (s.fig && LF[s.fig]) ? LF[s.fig](s) : ''; }
     });

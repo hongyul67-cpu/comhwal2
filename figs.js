@@ -231,7 +231,7 @@ var FIGS = (function () {
     } };
 
   R.pnphot = { topics: ['comp/win'], cards: ['플러그 앤 플레이(PnP)', '핫 스와핑(Hot Swap)'],
-    cap: 'PnP 는 «꽂으면 알아서 설치», 핫 스와핑은 «전원을 켠 채 꽂고 뺀다»',
+    cap: 'PnP 는 «연결하면 자동으로 인식·설정», 핫 스와핑은 «전원을 켠 채 꽂고 뺀다»',
     draw: function () {
       var s = t(120, 26, '플러그 앤 플레이(PnP)', { a: 'm', b: 1, size: 16, c: C.blue }) + t(360, 26, '핫 스와핑', { a: 'm', b: 1, size: 16, c: C.orange }) + divider(240, 14, 226);
       /* 왼쪽 — 자동 인식 */
@@ -694,9 +694,9 @@ var FIGS = (function () {
     } };
 
   R.codes = { topics: ['comp/sys'], cards: ['ASCII 코드', 'BCD 코드', 'EBCDIC 코드', '유니코드(Unicode)'],
-    cap: '문자 코드는 비트 수로 외운다 — BCD 6비트(64가지) · ASCII 7비트(128가지) · EBCDIC 8비트(256가지) · 유니코드 16비트',
+    cap: '문자 코드는 비트 수로 외운다 — BCD 6비트(64가지) · ASCII 7비트(128가지) · EBCDIC 8비트(256가지) · UTF-16은 16비트 단위 1~2개',
     draw: function () {
-      var s = '', rows = [['BCD', 6, '64가지', '영문 소문자 ✕'], ['ASCII', 7, '128가지', '통신 · PC'], ['EBCDIC', 8, '256가지', '대형 컴퓨터'], ['유니코드', 16, '2바이트', '전 세계 문자']];
+      var s = '', rows = [['BCD', 6, '64가지', '영문 소문자 ✕'], ['ASCII', 7, '128가지', '통신 · PC'], ['EBCDIC', 8, '256가지', '대형 컴퓨터'], ['UTF-16', 16, '단위', '1~2단위']];
       rows.forEach(function (r, i) {
         var y = 20 + i * 56, c = [C.sub, C.blue, C.orange, C.green][i], f = [C.grayL, C.blueL, C.orangeL, C.greenL][i];
         s += t(18, y + 13, r[0], { size: 16, b: 1, c: c });
@@ -1339,7 +1339,7 @@ var FIGS = (function () {
     } };
 
   R.cookie = { topics: ['comp/net'], cards: ['쿠키(Cookie)', '웹 브라우저 캐시'], slide: ['comp/net#5'],
-    cap: '쿠키는 «나에 대한 방문 정보», 캐시는 «열어 본 페이지를 저장해 다음에 빨리 열기» — 둘 다 내 컴퓨터에 남는다',
+    cap: '쿠키는 «사이트 상태 데이터», 캐시는 «열어 본 페이지를 저장해 다음에 빨리 열기» — 둘 다 내 컴퓨터에 남는다',
     draw: function () {
       var s = server(410, 60, { w: 50 }) + t(435, 130, '웹 사이트', { a: 'm', size: 13 });
       s += box(14, 30, 300, 190, { fill: C.grayL, c: C.ink, w: 1.4, r: 8 }) + t(30, 48, '내 컴퓨터', { size: 14, b: 1, halo: false });
@@ -1419,7 +1419,7 @@ var FIGS = (function () {
     } };
 
   R.wireless = { topics: ['comp/net'], cards: ['무선 연결 기술'],
-    cap: '무선 연결 — 와이파이(무선 랜), 블루투스(가까운 기기), NFC(10cm 이내 접촉), 테더링(휴대폰을 모뎀처럼)',
+    cap: '무선 연결 — 와이파이(무선 랜), 블루투스(가까운 기기), NFC(가까이 대는 비접촉 통신), 테더링(휴대폰을 모뎀처럼)',
     draw: function () {
       var s = '', P = [[14, 14], [246, 14], [14, 130], [246, 130]], W = 220, H = 108;
       var nm = ['와이파이', '블루투스', 'NFC', '테더링'], c = [C.blue, C.purple, C.orange, C.green];
@@ -1560,7 +1560,7 @@ var FIGS = (function () {
       return F.svg(480, 190, s);
     } };
 
-  /* ════════════ 1과목 ⑧ 멀티미디어 ════════════ */
+  /* ════════════ 1과목 ⑨ 멀티미디어 ════════════ */
   R.bitvec = { topics: ['comp/multi'], cards: ['비트맵(Bitmap)', '벡터(Vector)'], slide: ['comp/multi#0'],
     cap: '비트맵은 픽셀로 그려 확대하면 계단이 생기고 용량이 크다. 벡터는 수학 계산으로 그려 확대해도 매끈하고 용량이 작다',
     draw: function () {
@@ -1609,7 +1609,7 @@ var FIGS = (function () {
     } };
 
   R.sound = { topics: ['comp/multi'], cards: ['WAVE / MIDI', 'MP3'],
-    cap: 'WAVE 는 실제 소리를 그대로 저장해 크고, MIDI 는 연주 정보만 저장해 작다(사람 목소리 ✕). MP3 는 원음을 1/10 이하로 압축',
+    cap: 'WAVE 는 실제 소리를 그대로 저장해 크고, MIDI 는 연주 정보만 저장해 작다(사람 목소리 ✕). MP3의 압축률은 설정에 따라 달라진다',
     draw: function () {
       var s = t(20, 26, 'WAVE', { size: 16, b: 1, c: C.blue }) + t(90, 26, '실제 소리 그대로', { size: 13, c: C.sub });
       var d = ''; for (var k = 0; k <= 120; k++) { var x = 20 + k * 1.8, y = 64 - 20 * Math.sin(k * 0.45) * Math.sin(k * 0.06 + 0.4); d += (k ? ' L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); }
@@ -1625,7 +1625,7 @@ var FIGS = (function () {
         var y = 162 + i * 30;
         s += t(20, y + 11, b[0], { size: 14, b: 1, c: b[2] }) + box(80, y, b[1], 22, { fill: b[3], c: b[2], w: 1.2, r: 3 });
       });
-      s += t(126, 203, '1/10 이하 (MPEG 오디오 압축)', { size: 13, b: 1, c: C.green }) + t(98, 233, '가장 작다', { size: 13, c: C.sub });
+      s += t(126, 203, '예시 1/10 (설정에 따라 달라짐)', { size: 13, b: 1, c: C.green }) + t(98, 233, '가장 작다', { size: 13, c: C.sub });
       return F.svg(480, 256, s);
     } };
 
@@ -1686,7 +1686,7 @@ var FIGS = (function () {
       return F.svg(480, 230, s);
     } };
 
-  /* ════════════ 1과목 ⑨ 컴퓨터 보안과 정보 윤리 ════════════ */
+  /* ════════════ 1과목 ⑩ 컴퓨터 보안과 정보 윤리 ════════════ */
   function keyIcon(x, y, c, s) {
     s = s || 1;
     return circle(x, y, 8 * s, { fill: '#fff', c: c, w: 2.2 }) + line(x + 8 * s, y, x + 30 * s, y, { c: c, w: 2.6 }) + line(x + 24 * s, y, x + 24 * s, y + 7 * s, { c: c, w: 2.4 }) + line(x + 30 * s, y, x + 30 * s, y + 7 * s, { c: c, w: 2.4 });
@@ -1789,7 +1789,7 @@ var FIGS = (function () {
     } };
 
   R.firewall = { topics: ['comp/security'], cards: ['방화벽(Firewall)'],
-    cap: '방화벽 — 외부의 불법 침입으로부터 내부 네트워크를 지킨다. 내부에서 일어나는 해킹은 막지 못한다',
+    cap: '방화벽 — 외부의 불법 침입으로부터 내부 네트워크를 지킨다. 내부 위협을 모두 막지는 못한다',
     draw: function () {
       var s = cloud(80, 110, 120, 90, { label: '외부', fill: C.grayL, c: C.sub });
       for (var r = 0; r < 7; r++) for (var c = 0; c < 2; c++) s += box(206 + c * 22 + (r % 2 ? 11 : 0) - (r % 2 && c === 1 ? 0 : 0), 28 + r * 26, 22, 24, { fill: C.orangeL, c: C.orange, w: 1.2, r: 1 });
@@ -1798,7 +1798,7 @@ var FIGS = (function () {
       s += arrow(130, 150, 330, 150, { c: C.green, w: 2 }) + t(178, 168, '허용된 통신 ✔', { a: 'm', size: 13, b: 1, c: C.green });
       s += box(270, 30, 196, 170, { fill: C.blueL, c: C.blue, w: 1.6, r: 10 }) + t(368, 50, '내부 네트워크', { a: 'm', size: 15, b: 1, halo: false });
       s += monitor(290, 70, 40, 26) + monitor(346, 70, 40, 26) + monitor(402, 70, 40, 26);
-      s += person(420, 136, { fill: C.redL, c: C.red }) + t(368, 186, '내부 해킹은 못 막음', { a: 'm', size: 13, b: 1, c: C.red, halo: false });
+      s += person(420, 136, { fill: C.redL, c: C.red }) + t(368, 186, '내부 위협에 한계', { a: 'm', size: 13, b: 1, c: C.red, halo: false });
       return F.svg(480, 238, s);
     } };
 

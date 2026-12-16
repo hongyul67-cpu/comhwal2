@@ -42,13 +42,13 @@
     for(const s of window.LESSON||[]){
       const topic=[s.t,s.u].join(' '),fig=String(s.fig||'').match(/^(comp|excel)\/([a-z]+)#/);
       const match=concepts.find(([re])=>re.test(s.t))||concepts.find(([re])=>re.test(s.u));
-      const unit=fig?fig[1]+'.'+fig[2]:match?.[1];
+      const unit=fig?fig[1]+'.'+fig[2]:s.k27?(/Windows/.test(s.t)?'comp.winsys':/ICT/.test(s.t)?'comp.net':'comp.ai'):match?.[1];
       const items=[];
-      if(unit)items.push({label:'이 개념의 그림과 연습 카드',url:theory+'?unit='+unit});
+      if(unit)items.push({label:'응용 · 단원 개념 카드와 연습',url:theory+'?unit='+unit});
       const b=(!unit?.startsWith('comp.'))&&books.find(([re])=>re.test(s.t));
-      if(b)items.push({label:b[2],url:excel+'files/'+b[1]});
-      if(/(상대|절대|혼합|셀) 참조|수식의 기본과 참조/.test(s.t))items.push({label:'실제로 수식 복사하기',url:theory+'sheet-basic.html#refs'});
-      if(/차트/.test(s.t)&&!s.t.includes('조직도'))items.push({label:'표와 차트를 나란히 점검하기',url:excel+'chart-check.html#worksheet'});
+      if(b)items.push({label:'응용 · '+b[2],url:excel+'files/'+b[1]});
+      if(/(상대|절대|혼합|셀) 참조|수식의 기본과 참조/.test(s.t))items.push({label:'응용 · 실제로 수식 복사하기',url:theory+'sheet-basic.html#refs'});
+      if(/차트/.test(s.t)&&!s.t.includes('조직도'))items.push({label:'응용 · 표와 차트를 나란히 점검하기',url:excel+'chart-check.html#worksheet'});
       if(!items.length) {
         if(deck==='cbt')items.push({label:'필기 모의시험 입구',url:site+'comhwal2-cbt/'});
         else if(deck==='practice'||s.u?.includes('2과목'))items.push({label:'실기 연습 파일 골라 보기',url:excel+'excel-files.html'});
