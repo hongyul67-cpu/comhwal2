@@ -283,6 +283,9 @@ function quitGame() {
 }
 
 /* ============ 1) 개념 카드 ============ */
+function conceptText(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 function startCards() {
   beginGame('cards', '🃏 개념 카드');
   state.queue = state.unit.cards.slice();
@@ -297,9 +300,9 @@ function renderCard() {
   $('hudCombo').classList.add('hidden');
   $('stage').innerHTML = `
     <div class="flip"><div class="flipinner" id="flipEl" onclick="flipCard()">
-      <div class="face front"><div class="tlabel">용어</div><div class="term">${c.t}</div>
+      <div class="face front"><div class="tlabel">용어</div><div class="term">${conceptText(c.t)}</div>
         <div class="hint">👆 탭하면 설명이 나와요</div></div>
-      <div class="face back"><div class="tlabel">설명</div><div class="def">${c.d}</div>
+      <div class="face back"><div class="tlabel">설명</div><div class="def">${conceptText(c.d)}</div>
         ${figForCard(c.t) ? '<div class="hint">🖼️ 아래에 그림이 있어요</div>' : ''}</div>
     </div></div>
     ${figForCard(c.t) ? '<div class="cardfig hidden" id="cardFig">' + FIG.figure(figForCard(c.t)) + '</div>' : ''}
@@ -482,9 +485,9 @@ function startMatch() {
   $('stage').innerHTML = `
     <div class="matchgrid">
       <div class="mcol" id="mLeft">${lefts.map(l =>
-        `<div class="mitem" data-side="L" data-id="${l.id}" onclick="pickMatch(this)">${l.txt}</div>`).join('')}</div>
+        `<div class="mitem" data-side="L" data-id="${l.id}" onclick="pickMatch(this)">${conceptText(l.txt)}</div>`).join('')}</div>
       <div class="mcol" id="mRight">${rights.map(r =>
-        `<div class="mitem" data-side="R" data-id="${r.id}" onclick="pickMatch(this)">${r.txt}</div>`).join('')}</div>
+        `<div class="mitem" data-side="R" data-id="${r.id}" onclick="pickMatch(this)">${conceptText(r.txt)}</div>`).join('')}</div>
     </div>
     <div style="text-align:center;color:var(--tx2);font-size:13px;margin-top:14px">
       왼쪽 용어와 오른쪽 설명을 짝지어 보세요</div>`;
@@ -512,7 +515,7 @@ function pickMatch(el) {
       const xp = matchTotal * 4;
       recordResult(acc, xp);
       const mrp = awardRP(matchTotal, matchTries - matchTotal, 1);
-      setTimeout(() => showSimpleDone('🔗', '매칭 완료!',
+      setTimeout(() => el.isConnected && !$('game').classList.contains('hidden') && showSimpleDone('🔗', '매칭 완료!',
         '정확도 ' + acc + '% · 시도 ' + matchTries + '회', xp, mrp), 400);
     }
   } else { // 오답
